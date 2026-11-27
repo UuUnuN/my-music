@@ -1,79 +1,18 @@
 {
   "version": 1,
-  "site": "My Music",
-  "updatedAt": "2026-11-27T01:20:00.000Z",
+  "updatedAt": "2026-11-27T08:27:43.613Z",
   "songs": [
     {
-      "id": "s_demo_1",
-      "title": "夜航",
-      "artist": "星尘电台",
-      "album": "深夜频率",
-      "genre": "电子",
-      "duration": 10,
-      "src": "music/demo-night-flight.wav",
-      "cover": "covers/demo-night-flight.png",
-      "addedAt": "2026-11-27T01:20:00.000Z",
-      "size": 441044
-    },
-    {
-      "id": "s_demo_2",
-      "title": "城市微光",
-      "artist": "林间漫步",
-      "album": "城市微光",
-      "genre": "流行",
-      "duration": 9,
-      "src": "music/demo-city-glow.wav",
-      "cover": "covers/demo-city-glow.png",
-      "addedAt": "2026-11-25T23:20:00.000Z",
-      "size": 396944
-    },
-    {
-      "id": "s_demo_3",
-      "title": "林间微雨",
-      "artist": "林间漫步",
-      "album": "城市微光",
-      "genre": "流行",
-      "duration": 8,
-      "src": "music/demo-forest-rain.wav",
-      "cover": "covers/demo-forest-rain.png",
-      "addedAt": "2026-11-24T21:20:00.000Z",
-      "size": 352844
-    },
-    {
-      "id": "s_demo_4",
-      "title": "雨后第七街",
-      "artist": "蓝色星期天",
-      "album": "街角",
-      "genre": "民谣",
-      "duration": 11,
-      "src": "music/demo-seventh-street.wav",
-      "cover": "covers/demo-seventh-street.png",
-      "addedAt": "2026-11-23T19:20:00.000Z",
-      "size": 485144
-    },
-    {
-      "id": "s_demo_5",
-      "title": "霓虹脉冲",
-      "artist": "NOVA",
-      "album": "午夜合成器",
-      "genre": "电子",
-      "duration": 8,
-      "src": "music/demo-neon-pulse.wav",
-      "cover": "covers/demo-neon-pulse.png",
-      "addedAt": "2026-11-22T17:20:00.000Z",
-      "size": 352844
-    },
-    {
-      "id": "s_demo_6",
-      "title": "慢速日出",
-      "artist": "远山",
-      "album": "清晨",
-      "genre": "环境",
-      "duration": 12,
-      "src": "music/demo-slow-sunrise.wav",
-      "cover": "covers/demo-slow-sunrise.png",
-      "addedAt": "2026-11-21T15:20:00.000Z",
-      "size": 529244
+      "id": "s_mwypxtvh_nzbi",
+      "title": "废废已废废",
+      "artist": "未知艺术家",
+      "album": "",
+      "genre": "",
+      "duration": 175.93,
+      "src": "music/20261127-162740-nzbi-feifei.wav",
+      "cover": "",
+      "addedAt": "2026-11-27T08:27:43.613Z",
+      "size": 31033796
     }
   ]
 }

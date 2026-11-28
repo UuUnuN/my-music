@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#f2f0ea" />
+  <meta name="theme-color" content="#ffffff" />
   <meta name="description" content="My Music —— 个人在线音乐库，支持浏览、搜索、播放与上传自己的音乐。" />
   <title>My Music · 个人音乐库</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
@@ -73,18 +73,18 @@
 
       <nav class="nav" aria-label="主导航">
         <a class="nav-item" href="#/home" data-nav="home"><svg class="icon" aria-hidden="true"><use href="#i-home"></use></svg><span>首页</span></a>
-        <a class="nav-item" href="#/songs" data-nav="songs"><svg class="icon" aria-hidden="true"><use href="#i-music"></use></svg><span>全部歌曲</span></a>
+        <a class="nav-item" href="#/songs" data-nav="songs"><svg class="icon" aria-hidden="true"><use href="#i-music"></use></svg><span>歌曲</span></a>
         <a class="nav-item" href="#/albums" data-nav="albums"><svg class="icon" aria-hidden="true"><use href="#i-disc"></use></svg><span>专辑</span></a>
-        <a class="nav-item" href="#/artists" data-nav="artists"><svg class="icon" aria-hidden="true"><use href="#i-mic"></use></svg><span>艺术家</span></a>
-        <a class="nav-item" href="#/favorites" data-nav="favorites"><svg class="icon" aria-hidden="true"><use href="#i-heart"></use></svg><span>我的收藏</span></a>
-        <a class="nav-item" href="#/playlists" data-nav="playlists"><svg class="icon" aria-hidden="true"><use href="#i-list"></use></svg><span>我的播放列表</span></a>
-        <a class="nav-item" href="#/recent" data-nav="recent"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg><span>最近播放</span></a>
-        <a class="nav-item nav-accent" href="#/upload" data-nav="upload"><svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg><span>上传音乐</span></a>
+        <a class="nav-item" href="#/artists" data-nav="artists"><svg class="icon" aria-hidden="true"><use href="#i-mic"></use></svg><span>艺人</span></a>
+        <a class="nav-item" href="#/favorites" data-nav="favorites"><svg class="icon" aria-hidden="true"><use href="#i-heart"></use></svg><span>收藏</span></a>
+        <a class="nav-item" href="#/playlists" data-nav="playlists"><svg class="icon" aria-hidden="true"><use href="#i-list"></use></svg><span>歌单</span></a>
+        <a class="nav-item" href="#/recent" data-nav="recent"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg><span>最近</span></a>
+        <a class="nav-item nav-accent" href="#/upload" data-nav="upload"><svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg><span>上传</span></a>
       </nav>
 
       <div class="side-playlists">
         <div class="side-title">
-          <span>我的歌单</span>
+          <span>歌单</span>
           <button class="icon-btn tiny" data-act="new-playlist" aria-label="新建播放列表"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg></button>
         </div>
         <div class="side-list" id="sidePlaylists"></div>
@@ -109,7 +109,7 @@
         </button>
         <div class="search" role="search">
           <svg class="icon search-icon" aria-hidden="true"><use href="#i-search"></use></svg>
-          <input id="searchInput" type="search" placeholder="搜索歌曲、歌手或专辑" aria-label="搜索歌曲" autocomplete="off" spellcheck="false" />
+          <input id="searchInput" type="search" placeholder="搜索" aria-label="搜索歌曲" autocomplete="off" spellcheck="false" />
           <button class="search-clear" id="searchClear" data-act="clear-search" aria-label="清除搜索" hidden>
             <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
           </button>
@@ -121,7 +121,7 @@
           </button>
           <a class="btn btn-accent" href="#/upload">
             <svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg>
-            <span>上传音乐</span>
+            <span>上传</span>
           </a>
         </div>
       </header>
@@ -151,8 +151,8 @@
         <span class="p-cover-note"><svg class="icon" aria-hidden="true"><use href="#i-note"></use></svg></span>
       </div>
       <div class="p-meta">
-        <div class="p-title" id="pTitle">还没有播放歌曲</div>
-        <div class="p-artist" id="pArtist">从音乐库中选择一首开始</div>
+        <div class="p-title" id="pTitle">未在播放</div>
+        <div class="p-artist" id="pArtist"></div>
       </div>
       <button class="icon-btn p-fav" id="pFav" data-act="fav-current" aria-label="收藏当前歌曲" aria-pressed="false">
         <svg class="icon" aria-hidden="true"><use href="#i-heart"></use></svg>
@@ -224,7 +224,7 @@
   <!-- 移动端导航 -->
   <nav class="tabbar" aria-label="移动端导航">
     <a href="#/home" data-nav="home"><svg class="icon" aria-hidden="true"><use href="#i-home"></use></svg><span>首页</span></a>
-    <a href="#/songs" data-nav="songs"><svg class="icon" aria-hidden="true"><use href="#i-music"></use></svg><span>全部</span></a>
+    <a href="#/songs" data-nav="songs"><svg class="icon" aria-hidden="true"><use href="#i-music"></use></svg><span>歌曲</span></a>
     <a href="#/favorites" data-nav="favorites"><svg class="icon" aria-hidden="true"><use href="#i-heart"></use></svg><span>收藏</span></a>
     <a href="#/playlists" data-nav="playlists"><svg class="icon" aria-hidden="true"><use href="#i-list"></use></svg><span>歌单</span></a>
     <a href="#/upload" data-nav="upload"><svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg><span>上传</span></a>

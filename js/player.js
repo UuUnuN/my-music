@@ -782,11 +782,11 @@
     if (!P.ready) return;
     var song = P.current();
 
-    if (P.els.title) P.els.title.textContent = song ? song.title : '还没有播放歌曲';
+    if (P.els.title) P.els.title.textContent = song ? song.title : '未在播放';
     if (P.els.artist) {
       P.els.artist.textContent = song
         ? [song.artist || '未知艺术家', song.album].filter(Boolean).join(' · ')
-        : '从音乐库中选择一首开始';
+        : '';
     }
 
     if (P.els.coverImg) {
@@ -862,7 +862,7 @@
     }
 
     var upcoming = P.queue.length > 1
-      ? '<div class="queue-subhead"><span>播放队列</span><span>' + P.queue.length + '</span></div>'
+      ? '<div class="queue-subhead"><span>接下来</span><span>' + P.queue.length + '</span></div>'
       : '';
 
     P.els.queueList.innerHTML = upcoming + P.queue.map(function (item, i) {

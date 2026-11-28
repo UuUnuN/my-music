@@ -1,6 +1,6 @@
 /* ==========================================================================
-   My Music · 播放器（瑞士风格）
-   墨黑横条 / 瑞士红播放键 / 方形进度条 / 无圆角
+   My Music · 播放器（Apple Music 风格）
+   浅色毛玻璃横条 / 圆形红色播放键 / 细进度条
    ========================================================================== */
 
 .player {
@@ -8,25 +8,27 @@
   left: 0;
   right: 0;
   bottom: 0;
-  z-index: 80;
+  z-index: 92;
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(340px, 1.6fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.1fr) minmax(330px, 1.5fr) minmax(0, 1fr);
   align-items: center;
-  gap: 22px;
+  gap: 20px;
   height: var(--player-h);
-  padding: 0 22px;
-  background: var(--ink);
-  color: #f6f4ef;
-  border-top: 1px solid #000;
+  padding: 0 20px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: saturate(180%) blur(22px);
+  -webkit-backdrop-filter: saturate(180%) blur(22px);
+  border-top: 1px solid var(--line);
+  color: var(--text);
 }
 
 .player .icon-btn {
-  color: rgba(246, 244, 239, 0.68);
+  color: var(--text-2);
 }
 
 .player .icon-btn:hover {
-  background: rgba(255, 255, 255, 0.12);
-  color: #fff;
+  background: var(--bg-2);
+  color: var(--text);
 }
 
 /* 移动端顶部细进度条 */
@@ -49,7 +51,7 @@
   left: 0;
   right: 0;
   height: 3px;
-  background: rgba(255, 255, 255, 0.16);
+  background: rgba(0, 0, 0, 0.08);
 }
 
 .player-mobile-progress span {
@@ -59,16 +61,16 @@
   display: block;
   width: 0;
   height: 3px;
-  background: var(--red);
+  background: var(--accent);
   transition: width 0.2s linear;
 }
 
-/* ----------------------------- 左：当前歌曲 ----------------------------- */
+/* ----------------------------- 左 ----------------------------- */
 
 .p-left {
   display: flex;
   align-items: center;
-  gap: 11px;
+  gap: 10px;
   min-width: 0;
 }
 
@@ -76,12 +78,13 @@
   position: relative;
   display: grid;
   place-items: center;
-  width: 48px;
-  height: 48px;
+  width: 46px;
+  height: 46px;
   flex: none;
+  border-radius: 6px;
   overflow: hidden;
-  background: #1e1e1c;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: var(--bg-2);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.16);
 }
 
 .p-cover img {
@@ -102,7 +105,7 @@
 .p-cover-note {
   display: grid;
   place-items: center;
-  color: rgba(255, 255, 255, 0.3);
+  color: var(--muted-2);
 }
 
 .p-cover-note .icon {
@@ -116,23 +119,20 @@
 }
 
 .p-title {
-  font-size: 12.5px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
   line-height: 1.3;
-  color: #fff;
+  color: var(--text);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .p-artist {
-  margin-top: 3px;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: rgba(246, 244, 239, 0.5);
+  margin-top: 1px;
+  font-size: 11.5px;
+  color: var(--muted);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -142,6 +142,7 @@
   flex: none;
   width: 28px;
   height: 28px;
+  color: var(--muted);
 }
 
 .p-fav .icon {
@@ -150,22 +151,22 @@
 }
 
 .p-fav.is-fav {
-  color: var(--red);
+  color: var(--accent);
 }
 
 .p-fav.is-fav .icon {
-  fill: var(--red);
-  stroke: var(--red);
+  fill: var(--accent);
+  stroke: var(--accent);
 }
 
-/* ----------------------------- 中：控制与进度 ----------------------------- */
+/* ----------------------------- 中 ----------------------------- */
 
 .p-center {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 7px;
+  gap: 5px;
   min-width: 0;
 }
 
@@ -173,7 +174,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 3px;
+  gap: 4px;
 }
 
 .p-controls .icon-btn {
@@ -187,41 +188,42 @@
 }
 
 .mode-btn.is-on {
-  color: var(--red);
-}
-
-.mode-btn.is-on:hover {
-  color: #fff;
+  color: var(--accent);
 }
 
 .p-play {
   position: relative;
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
-  margin: 0 8px;
+  width: 36px;
+  height: 36px;
+  margin: 0 7px;
   border: 0;
-  background: var(--red);
+  border-radius: 50%;
+  background: var(--accent);
   color: #fff;
-  transition: background 0.16s ease, color 0.16s ease;
+  box-shadow: 0 3px 10px rgba(250, 45, 72, 0.3);
+  transition: background 0.15s ease, transform 0.12s ease;
 }
 
 .p-play .icon {
-  width: 15px;
-  height: 15px;
+  width: 14px;
+  height: 14px;
 }
 
 .p-play:hover {
-  background: #fff;
-  color: var(--ink);
+  background: #e0203c;
+}
+
+.p-play:active {
+  transform: scale(0.96);
 }
 
 .p-spinner {
   display: none;
   width: 14px;
   height: 14px;
-  border: 2px solid rgba(255, 255, 255, 0.35);
+  border: 2px solid rgba(255, 255, 255, 0.45);
   border-top-color: #fff;
   border-radius: 50%;
   animation: p-spin 0.7s linear infinite;
@@ -244,21 +246,20 @@ body.is-buffering .p-play .icon {
 .p-progress {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
   width: 100%;
-  max-width: 500px;
+  max-width: 470px;
 }
 
 .p-time {
-  width: 33px;
+  width: 32px;
   flex: none;
-  font-size: 9.5px;
-  letter-spacing: 0.03em;
-  color: rgba(246, 244, 239, 0.52);
+  font-size: 11px;
+  color: var(--muted);
   text-align: center;
 }
 
-/* ----------------------------- 右：队列 / 音量 ----------------------------- */
+/* ----------------------------- 右 ----------------------------- */
 
 .p-right {
   display: flex;
@@ -269,23 +270,24 @@ body.is-buffering .p-play .icon {
 
 .queue-count {
   position: absolute;
-  top: 1px;
-  right: 1px;
+  top: 0;
+  right: 0;
   display: grid;
   place-items: center;
-  min-width: 13px;
-  height: 13px;
-  padding: 0 2px;
-  background: var(--red);
+  min-width: 14px;
+  height: 14px;
+  padding: 0 3px;
+  border-radius: 999px;
+  background: var(--accent);
   color: #fff;
-  font-size: 8px;
-  font-weight: 700;
+  font-size: 9px;
+  font-weight: 600;
   line-height: 1;
 }
 
 .vol-range {
-  width: 82px;
-  margin-left: 4px;
+  width: 78px;
+  margin-left: 2px;
 }
 
 /* ----------------------------- 滑杆 ----------------------------- */
@@ -307,13 +309,14 @@ body.is-buffering .p-play .icon {
 }
 
 .range::-webkit-slider-runnable-track {
-  height: 2px;
+  height: 3px;
+  border-radius: 999px;
   background: linear-gradient(
     to right,
-    #f6f4ef 0%,
-    #f6f4ef var(--pct),
-    rgba(255, 255, 255, 0.22) var(--pct),
-    rgba(255, 255, 255, 0.22) 100%
+    var(--accent) 0%,
+    var(--accent) var(--pct),
+    rgba(0, 0, 0, 0.14) var(--pct),
+    rgba(0, 0, 0, 0.14) 100%
   );
 }
 
@@ -322,38 +325,36 @@ body.is-buffering .p-play .icon {
   appearance: none;
   width: 10px;
   height: 10px;
-  margin-top: -4px;
+  margin-top: -3.5px;
   border: 0;
-  border-radius: 0;
-  background: var(--red);
-  transition: transform 0.12s ease;
-}
-
-.range:hover::-webkit-slider-thumb {
-  transform: scale(1.25);
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
 }
 
 .range::-moz-range-track {
-  height: 2px;
-  background: rgba(255, 255, 255, 0.22);
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.14);
 }
 
 .range::-moz-range-progress {
-  height: 2px;
-  background: #f6f4ef;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--accent);
 }
 
 .range::-moz-range-thumb {
   width: 10px;
   height: 10px;
   border: 0;
-  border-radius: 0;
-  background: var(--red);
+  border-radius: 50%;
+  background: var(--accent);
 }
 
 .range:focus-visible {
-  outline: 1px solid var(--red);
-  outline-offset: 4px;
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 /* ==========================================================================
@@ -368,11 +369,12 @@ body.is-buffering .p-play .icon {
   z-index: 74;
   display: flex;
   flex-direction: column;
-  width: 336px;
-  background: var(--paper);
-  color: var(--ink);
-  border-left: 1px solid var(--ink);
-  transform: translateX(101%);
+  width: 320px;
+  background: #fff;
+  color: var(--text);
+  border-left: 1px solid var(--line);
+  box-shadow: -12px 0 40px rgba(0, 0, 0, 0.1);
+  transform: translateX(102%);
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -384,7 +386,7 @@ body.is-buffering .p-play .icon {
   position: fixed;
   inset: 0;
   z-index: 72;
-  background: rgba(13, 13, 13, 0.42);
+  background: rgba(0, 0, 0, 0.28);
 }
 
 .queue-head {
@@ -392,27 +394,26 @@ body.is-buffering .p-play .icon {
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
-  padding: 16px 16px 12px;
-  border-bottom: 1px solid var(--ink);
+  padding: 16px 14px 10px;
+  border-bottom: 1px solid var(--line);
 }
 
 .queue-head h3 {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
 .queue-head p {
-  margin-top: 4px;
-  font-size: 10px;
+  margin-top: 2px;
+  font-size: 12px;
   color: var(--muted);
 }
 
 .queue-head-actions {
   display: flex;
   gap: 2px;
-  margin-right: -5px;
+  margin-right: -4px;
 }
 
 .queue-head .icon-btn {
@@ -426,84 +427,78 @@ body.is-buffering .p-play .icon {
 }
 
 .queue-now {
-  padding: 13px 16px;
+  padding: 12px 14px;
   border-bottom: 1px solid var(--line);
 }
 
-.queue-now.has-track {
-  box-shadow: inset 2px 0 0 var(--red);
-}
-
 .queue-now-label {
-  font-size: 8.5px;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--red);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
 }
 
 .queue-now-card {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-top: 8px;
+  margin-top: 7px;
 }
 
 .queue-now-card img {
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   flex: none;
+  border-radius: 6px;
   object-fit: cover;
-  border: 1px solid var(--line);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14);
 }
 
 .queue-body {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
+  padding: 4px 0;
 }
 
 .queue-subhead {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 16px 6px;
-  font-size: 8.5px;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  padding: 8px 14px 4px;
+  font-size: 11px;
+  font-weight: 500;
   color: var(--muted);
 }
 
 .q-row {
   display: flex;
   align-items: center;
-  gap: 9px;
-  padding: 8px 16px;
-  border-bottom: 1px solid var(--line);
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 8px;
+  margin: 0 6px;
   cursor: pointer;
   transition: background 0.12s ease;
 }
 
 .q-row:hover {
-  background: var(--paper-2);
+  background: var(--bg-2);
 }
 
 .q-row.is-current {
-  background: var(--ink);
-  color: #fff;
+  background: var(--accent-soft);
 }
 
 .q-index {
-  width: 18px;
+  width: 16px;
   flex: none;
-  font-size: 9.5px;
+  font-size: 11px;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
 
 .q-row.is-current .q-index {
-  color: var(--red);
+  color: var(--accent);
 }
 
 .q-body {
@@ -512,26 +507,24 @@ body.is-buffering .p-play .icon {
 }
 
 .q-title {
-  font-size: 11.5px;
-  font-weight: 700;
+  font-size: 13px;
+  font-weight: 500;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.q-row.is-current .q-title {
+  color: var(--accent);
 }
 
 .q-artist {
   margin-top: 1px;
-  font-size: 9px;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
+  font-size: 11.5px;
   color: var(--muted);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-}
-
-.q-row.is-current .q-artist {
-  color: rgba(255, 255, 255, 0.5);
 }
 
 .q-remove {
@@ -541,10 +534,11 @@ body.is-buffering .p-play .icon {
   height: 22px;
   flex: none;
   border: 0;
+  border-radius: 50%;
   background: transparent;
-  color: inherit;
+  color: var(--muted);
   opacity: 0;
-  transition: opacity 0.14s ease;
+  transition: opacity 0.14s ease, background 0.14s ease;
 }
 
 .q-remove .icon {
@@ -554,18 +548,18 @@ body.is-buffering .p-play .icon {
 
 .q-row:hover .q-remove,
 .q-row:focus-within .q-remove {
-  opacity: 0.6;
+  opacity: 1;
 }
 
 .q-remove:hover {
-  opacity: 1;
-  color: var(--red);
+  background: rgba(0, 0, 0, 0.07);
+  color: var(--text);
 }
 
 .queue-empty {
-  padding: 28px 16px;
-  font-size: 11px;
-  line-height: 1.7;
+  padding: 26px 16px;
+  font-size: 12.5px;
+  line-height: 1.6;
   color: var(--muted);
 }
 
@@ -575,13 +569,13 @@ body.is-buffering .p-play .icon {
 
 @media (max-width: 1180px) {
   .player {
-    grid-template-columns: minmax(0, 1fr) minmax(300px, 1.5fr) minmax(0, 0.9fr);
-    gap: 14px;
-    padding: 0 16px;
+    grid-template-columns: minmax(0, 1fr) minmax(290px, 1.4fr) minmax(0, 0.9fr);
+    gap: 12px;
+    padding: 0 14px;
   }
 
   .vol-range {
-    width: 68px;
+    width: 64px;
   }
 }
 
@@ -590,7 +584,7 @@ body.is-buffering .p-play .icon {
     bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom));
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 8px;
-    height: 72px;
+    height: 64px;
     padding: 0 12px;
   }
 
@@ -598,23 +592,18 @@ body.is-buffering .p-play .icon {
     display: block;
   }
 
-  .p-left {
-    gap: 9px;
-  }
-
   .p-cover {
-    width: 42px;
-    height: 42px;
+    width: 38px;
+    height: 38px;
+    border-radius: 5px;
   }
 
   .p-title {
-    font-size: 12px;
+    font-size: 12.5px;
   }
 
   .p-artist {
-    margin-top: 2px;
-    font-size: 8px;
-    letter-spacing: 0.1em;
+    font-size: 11px;
   }
 
   .p-center {
@@ -629,34 +618,30 @@ body.is-buffering .p-play .icon {
   .p-progress,
   .p-right,
   .p-controls .mode-btn,
-  .p-controls .icon-btn[data-act="prev"] {
-    display: none;
-  }
-
-  .p-play {
-    width: 38px;
-    height: 38px;
-    margin: 0 2px;
-  }
-
-  .p-play .icon {
-    width: 14px;
-    height: 14px;
-  }
-
-  .p-controls .icon-btn[data-act="next"] {
-    width: 32px;
-    height: 32px;
-  }
-
+  .p-controls .icon-btn[data-act="prev"],
   .p-fav {
     display: none;
   }
 
+  .p-play {
+    width: 34px;
+    height: 34px;
+    margin: 0 2px;
+  }
+
+  .p-play .icon {
+    width: 13px;
+    height: 13px;
+  }
+
+  .p-controls .icon-btn[data-act="next"] {
+    width: 30px;
+    height: 30px;
+  }
+
   .queue-panel {
-    width: min(332px, 88vw);
+    width: min(320px, 88vw);
     bottom: calc(var(--player-h) + var(--tabbar-h) + env(safe-area-inset-bottom));
-    border-top: 1px solid var(--ink);
   }
 
   .queue-backdrop {
@@ -666,11 +651,11 @@ body.is-buffering .p-play .icon {
 
 @media (max-width: 400px) {
   .p-cover {
-    width: 38px;
-    height: 38px;
+    width: 34px;
+    height: 34px;
   }
 
   .p-title {
-    font-size: 11.5px;
+    font-size: 12px;
   }
 }

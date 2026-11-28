@@ -69,26 +69,21 @@
   function pageHtml() {
     return '<div class="page-head">' +
       '<div class="page-head-copy">' +
-      '<h1 class="page-title">上传音乐</h1>' +
-      '<p class="page-desc">直接上传到你自己的 GitHub 仓库，歌曲数据会自动写入 <code>data/songs.json</code>，前台列表随之更新。</p>' +
-      '</div>' +
-      '<div class="page-head-side">' +
-      '<a class="btn btn-ghost" href="#/songs">' + icon('music') + '查看歌曲列表</a>' +
+      '<h1 class="page-title">上传</h1>' +
+      '<p class="page-desc">上传到你的 GitHub 仓库</p>' +
       '</div>' +
       '</div>' +
 
-      '<div class="notice notice-warn" style="margin-top:18px">' + icon('alert') +
-      '<div><strong>关于安全</strong>：GitHub Pages 是公开静态站点，写权限 Token 只保存在当前浏览器的本地存储中，不会写进网页文件或仓库。' +
-      '建议在<strong>本地运行网站</strong>时上传（例如 <code>npx serve</code>），上传完成后可点击「清除」删除 Token。' +
-      '不要在共用电脑或访客可访问的浏览器里保存 Token。</div></div>' +
+      '<div class="notice notice-warn" style="margin-top:14px">' + icon('alert') +
+      '<div>Token 只保存在此浏览器，不会写入仓库。建议在本地运行时上传。</div></div>' +
 
-      '<div class="upload-layout" style="margin-top:18px">' +
+      '<div class="upload-layout" style="margin-top:16px">' +
       '<div class="upload-main">' +
 
       '<div class="dropzone" data-u-act="pick-files" role="button" tabindex="0" aria-label="选择音乐文件">' +
       '<div class="dz-icon">' + icon('cloud') + '</div>' +
-      '<div class="dz-title">拖拽音乐到这里，或 <em>点击选择文件</em></div>' +
-      '<div class="dz-desc">支持 MP3 · WAV · FLAC · OGG · M4A，可一次选择多首<br>单个文件不超过 100MB（GitHub 限制），建议 25MB 以内<br>点击歌曲封面可更换封面图片（JPG / PNG / WebP）</div>' +
+      '<div class="dz-title">拖入音乐，或 <em>选择文件</em></div>' +
+      '<div class="dz-desc">MP3 · WAV · FLAC · OGG · M4A<br>单文件 ≤ 100MB · 封面 JPG / PNG / WebP</div>' +
       '<input id="audioPicker" type="file" multiple accept=".mp3,.wav,.flac,.ogg,.m4a,audio/*" hidden>' +
       '</div>' +
       '<input id="coverPicker" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" hidden>' +
@@ -107,19 +102,12 @@
 
   function limitsCard() {
     return '<section class="config-card">' +
-      '<div class="config-head">' + icon('info') + 'GitHub 限制' +
-      '<span class="pill">请留意</span></div>' +
+      '<div class="config-head">' + icon('info') + '限制' +
+      '<span class="pill">GitHub</span></div>' +
       '<div class="config-body">' +
-      '<div class="field-hint">' +
-      '• 单个文件硬限制 <b>100MB</b>，超过会被 GitHub 拒绝<br>' +
-      '• 建议单曲压缩到 <b>25MB</b> 以内，移动端加载更快<br>' +
-      '• GitHub Pages 站点总大小限制约 <b>1GB</b><br>' +
-      '• Pages 每月软带宽限制约 <b>100GB</b><br>' +
-      '• 音频请使用二进制文件直接上传，不要把音频转成 Base64 存进仓库，也不要用 Git LFS 提供 Pages 音频' +
-      '</div>' +
-      '<div class="notice" style="margin-top:2px">' + icon('info') +
-      '<div>上传时使用 base64 只是 GitHub API 的<strong>传输格式</strong>，仓库里保存的仍是原始音频文件。' +
-      '每次上传都会产生一次 Commit，Pages 通常 1–2 分钟内更新。</div></div>' +
+      '<div class="storage-row"><span>单文件</span><b>100 MB</b></div>' +
+      '<div class="storage-row"><span>站点总量</span><b>1 GB</b></div>' +
+      '<div class="storage-row"><span>月带宽</span><b>100 GB</b></div>' +
       '</div></section>';
   }
 
@@ -436,14 +424,14 @@
   }
 
   function stageText(item) {
-    if (item.status === 'reading') return '读取元数据…';
+    if (item.status === 'reading') return '读取信息…';
     if (item.status === 'uploading') return item.stage + (item.progress > 0 ? ' · ' + Math.round(item.progress * 100) + '%' : '');
-    if (item.status === 'done') return '上传成功，歌曲已加入音乐库';
+    if (item.status === 'done') return '上传成功';
     if (item.status === 'error' || item.status === 'blocked') return item.error || '上传失败';
     if (item.status === 'ready') {
-      if (item.file.size > LIMITS.hard) return '超过 GitHub 单文件限制';
-      if (item.file.size > LIMITS.strongWarn) return '文件较大（' + U.fmtBytes(item.file.size) + '），上传较慢';
-      if (item.file.size > LIMITS.warn) return '文件偏大，建议压缩到 25MB 以内';
+      if (item.file.size > LIMITS.hard) return '超过 100MB';
+      if (item.file.size > LIMITS.strongWarn) return '文件较大，上传较慢';
+      if (item.file.size > LIMITS.warn) return '建议压缩到 25MB 以内';
       return '等待上传';
     }
     return item.stage || '等待上传';
@@ -453,7 +441,7 @@
     if (!els.list) return;
     if (!state.items.length) {
       els.list.innerHTML = '<div class="notice">' + icon('info') +
-        '<div>选择音乐后，这里会显示文件信息。歌曲标题、歌手、专辑会自动从文件标签读取，读取失败时可以手动填写。</div></div>';
+        '<div>选择音乐后会显示在这里。</div></div>';
       return;
     }
     els.list.innerHTML = state.items.map(itemHtml).join('');
@@ -536,7 +524,7 @@
       '<div class="ub-title">' + (total ? '共 ' + total + ' 个文件 · ' + U.fmtBytes(totalBytes) : '还没有选择文件') + '</div>' +
       '<div class="ub-sub">' +
       '待上传 ' + pending + ' · 已完成 ' + done + (failed ? ' · 失败 ' + failed : '') +
-      (!configured ? ' · 请先在「GitHub 上传配置」中保存仓库与 Token' : '') +
+      (!configured ? ' · 先保存配置' : '') +
       '</div></div>' +
       '<div class="ub-actions">' +
       '<button class="btn btn-ghost btn-sm" data-u-act="clear-list"' + (state.busy || !total ? ' disabled' : '') + '>清空列表</button>' +
@@ -557,25 +545,25 @@
     var configured = L.hasConfig();
 
     els.configCard.innerHTML =
-      '<div class="config-head">' + icon('github') + 'GitHub 上传配置' +
+      '<div class="config-head">' + icon('github') + 'GitHub' +
       '<span class="pill ' + (configured ? 'pill-ok' : 'pill-warn') + '">' + (configured ? '已保存' : '未配置') + '</span></div>' +
       '<div class="config-body">' +
       '<div class="config-row">' +
-      '<div class="field"><label for="cfgOwner">仓库所有者</label>' +
+      '<div class="field"><label for="cfgOwner">所有者</label>' +
       '<input class="input" id="cfgOwner" data-cfg="owner" value="' + esc(cfg.owner) + '" placeholder="your-name" autocomplete="off" spellcheck="false"></div>' +
-      '<div class="field"><label for="cfgRepo">仓库名称</label>' +
+      '<div class="field"><label for="cfgRepo">仓库</label>' +
       '<input class="input" id="cfgRepo" data-cfg="repo" value="' + esc(cfg.repo) + '" placeholder="my-music" autocomplete="off" spellcheck="false"></div>' +
       '</div>' +
       '<div class="field"><label for="cfgBranch">分支</label>' +
       '<input class="input" id="cfgBranch" data-cfg="branch" value="' + esc(cfg.branch || 'main') + '" placeholder="main" autocomplete="off" spellcheck="false"></div>' +
-      '<div class="field"><label for="cfgToken">Fine-grained Token</label>' +
+      '<div class="field"><label for="cfgToken">Token</label>' +
       '<div class="token-wrap">' +
       '<input class="input" id="cfgToken" data-cfg="token" type="password" value="" placeholder="' +
       (configured && cfg.token ? '已保存，留空则保持不变' : 'github_pat_...') + '" autocomplete="off" spellcheck="false">' +
       '<button class="icon-btn" data-u-act="toggle-token" aria-label="显示或隐藏 Token" title="显示 / 隐藏">' + icon('key') + '</button>' +
       '</div>' +
-      '<p class="field-hint">仅需对该仓库开放 <b>Contents: Read and write</b> 权限。Token 不会写入仓库。</p></div>' +
-      '<label class="checkline"><input type="checkbox" data-cfg="remember"' + (cfg.remember !== false ? ' checked' : '') + '> 在此浏览器记住配置（取消则仅当前标签页有效）</label>' +
+      '<p class="field-hint">仅需 <b>Contents</b> 读写权限。</p></div>' +
+      '<label class="checkline"><input type="checkbox" data-cfg="remember"' + (cfg.remember !== false ? ' checked' : '') + '> 记住配置</label>' +
       '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
       '<button class="btn btn-accent btn-sm" data-u-act="save-config">' + icon('check') + '保存配置</button>' +
       '<button class="btn btn-sm" data-u-act="verify"' + (state.verifying ? ' disabled' : '') + '>' + icon('refresh') + '测试连接</button>' +
@@ -598,7 +586,7 @@
         (info.rate && info.rate.remaining != null ? ' · API 剩余 ' + esc(info.rate.remaining) : '') +
         (info.branchMismatch ? '<br>提示：仓库默认分支是 ' + esc(info.defaultBranch) + '，请确认上传分支正确。' : '');
     }
-    return '填写后点击「测试连接」检查仓库与权限。';
+    return '填写后测试连接。';
   }
 
   function renderConfigStatus() {
@@ -713,20 +701,18 @@
     var pct = info ? Math.min(100, (sizeMB / 1024) * 100) : 0;
 
     els.storage.innerHTML =
-      '<div class="config-head">' + icon('folder') + '仓库用量' +
+      '<div class="config-head">' + icon('folder') + '用量' +
       '<span class="pill">' + (info ? '最近检测' : '未检测') + '</span></div>' +
       '<div class="config-body">' +
       '<div class="storage-row"><span>仓库体积</span><b>' + (info ? sizeMB.toFixed(1) + ' MB' : '—') + '</b></div>' +
-      '<div class="storage-bar"><i' + (pct > 70 ? ' class="warn"' : '') + ' style="width:' + pct.toFixed(1) + '%"></i></div>' +
-      '<div class="storage-row"><span>Pages 站点上限</span><b>1 GB</b></div>' +
+      (info ? '<div class="storage-bar"><i' + (pct > 70 ? ' class="warn"' : '') + ' style="width:' + pct.toFixed(1) + '%"></i></div>' : '') +
       '<div class="storage-row" style="margin-top:4px"><span>当前歌曲</span><b>' + songsCount + ' 首</b></div>' +
       (info && info.rate && info.rate.remaining != null
-        ? '<div class="storage-row"><span>API 剩余额度</span><b>' + esc(info.rate.remaining) + ' / ' + esc(info.rate.limit || '5000') + '</b></div>'
+        ? '<div class="storage-row"><span>API 剩余</span><b>' + esc(info.rate.remaining) + ' / ' + esc(info.rate.limit || '5000') + '</b></div>'
         : '') +
       (sizeMB > 800
-        ? '<div class="notice notice-danger">' + icon('alert') + '<div>仓库体积已接近 1GB，建议压缩音频或清理不再使用的文件。</div></div>'
+        ? '<div class="notice notice-danger">' + icon('alert') + '<div>仓库接近 1GB，建议压缩或清理音频。</div></div>'
         : '') +
-      '<p class="field-hint">仓库体积来自 GitHub API 统计，GitHub 按推送历史计算，可能略大于实际文件总和。</p>' +
       '</div>';
   }
 

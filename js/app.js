@@ -382,7 +382,7 @@
           '</a>';
       }).join('');
     } else {
-      els.sidePlaylists.innerHTML = '<div class="side-empty">还没有歌单，点击右上角 + 新建</div>';
+      els.sidePlaylists.innerHTML = '<div class="side-empty">暂无歌单</div>';
     }
 
     if (els.sideStats) {
@@ -465,7 +465,7 @@
       '<button class="card-play" data-act="play-song" data-ctx="' + ctxIndex + '" data-idx="' + index + '" aria-label="播放 ' + esc(song.title) + '">' + icon('play') + '</button>' +
       '</div>' +
       '<div class="card-body"><div class="card-title">' + esc(song.title) + '</div>' +
-      '<div class="card-meta">' + esc(song.artist) + (song.album ? ' · ' + esc(song.album) : '') + '</div></div>' +
+      '<div class="card-meta">' + esc(song.artist) + '</div></div>' +
       '</article>';
   }
 
@@ -676,9 +676,7 @@
      ========================================================================== */
 
   function viewHome() {
-    var siteName = L.siteName();
     var albums = albumGroups();
-    var artists = artistGroups();
     var genres = genreGroups();
     var recents = L.recent().slice(0, 10).map(function (r) {
       var song = getSong(r.id);
@@ -687,78 +685,61 @@
     }).filter(Boolean);
     var latest = newestSongs(6);
 
-    var stats =
-      '<div class="hero-stats">' +
-      '<div class="hero-stat"><b>' + state.songs.length + '</b><span>首歌曲</span></div>' +
-      '<div class="hero-stat"><b>' + albums.length + '</b><span>张专辑</span></div>' +
-      '<div class="hero-stat"><b>' + artists.length + '</b><span>位艺术家</span></div>' +
-      '<div class="hero-stat"><b>' + U.fmtTime(totalDuration()) + '</b><span>总时长</span></div>' +
-      '</div>';
-
     var hero =
-      '<section class="hero">' +
-      '<div class="hero-orbs" aria-hidden="true"><span></span><span></span><span></span></div>' +
-      '<div class="hero-inner">' +
-      '<span class="hero-eyebrow">' + icon('sparkles') + 'PERSONAL MUSIC LIBRARY</span>' +
-      '<h1>' + greeting() + '，欢迎回到 <span class="grad">' + esc(siteName) + '</span></h1>' +
-      '<p class="hero-desc">你的私人音乐空间：收藏喜欢的旋律、整理自己的歌单，或把电脑里的音乐上传到 GitHub 仓库，打开网页就能听。</p>' +
-      stats +
-      '<div class="hero-actions">' +
-      '<button class="btn btn-accent" data-act="shuffle-all"' + (state.songs.length ? '' : ' disabled') + '>' + icon('shuffle') + '随机播放</button>' +
-      '<a class="btn" href="#/songs">' + icon('music') + '浏览全部歌曲</a>' +
-      '<a class="btn btn-ghost" href="#/upload">' + icon('upload') + '上传音乐</a>' +
-      '</div></div></section>';
+      '<section class="home-head">' +
+      '<div class="home-head-copy">' +
+      '<h1 class="home-title">' + greeting() + '</h1>' +
+      (state.songs.length ? '<p class="home-sub">' + state.songs.length + ' 首歌曲</p>' : '') +
+      '</div>' +
+      '<div class="home-actions">' +
+      '<button class="round-btn round-btn--accent" data-act="shuffle-all" aria-label="随机播放" title="随机播放"' + (state.songs.length ? '' : ' disabled') + '>' + icon('shuffle') + '</button>' +
+      '<a class="round-btn" href="#/upload" aria-label="上传音乐" title="上传音乐">' + icon('upload') + '</a>' +
+      '</div></section>';
 
     if (!state.songs.length) {
       return hero + errorNotice() + emptyState({
         icon: 'music',
-        title: '音乐库还是空的',
-        desc: state.error
-          ? '无法读取歌曲数据。请确认 <code>data/songs.json</code> 存在且格式正确，或点击下方按钮重新读取。'
-          : '打开「上传音乐」，把 MP3 / FLAC / WAV 等文件上传到你的 GitHub 仓库，歌曲会自动出现在这里。',
+        title: '还没有歌曲',
+        desc: state.error ? '' : '把音乐上传到你的 GitHub 仓库，就会出现在这里。',
         actions:
-          '<a class="btn btn-accent" href="#/upload">' + icon('upload') + '上传第一首歌</a>' +
-          '<button class="btn" data-act="refresh-songs">' + icon('refresh') + '重新读取歌曲</button>'
+          '<a class="btn btn-accent" href="#/upload">' + icon('upload') + '上传</a>' +
+          '<button class="btn" data-act="refresh-songs">' + icon('refresh') + '重新读取</button>'
       });
     }
 
     var latestCtx = registerCtx(latest);
-    var latestSection = sectionHead('最近添加', '刚刚入库的新鲜声音',
-      '<a class="link-more" href="#/songs">全部歌曲' + icon('chevron-right') + '</a>', 'sparkles') +
+    var latestSection = sectionHead('最近添加', '',
+      '<a class="link-more" href="#/songs">全部</a>') +
       cardGrid(latest, latestCtx);
 
-    var recentSection;
+    var recentSection = '';
     if (recents.length) {
       var ctxRecent = registerCtx(recents.map(function (r) { return r.song; }));
-      recentSection = sectionHead('最近播放', '接着上次的节奏继续',
-        '<a class="link-more" href="#/recent">查看全部' + icon('chevron-right') + '</a>', 'clock') +
+      recentSection = sectionHead('最近播放', '',
+        '<a class="link-more" href="#/recent">全部</a>') +
         '<div class="row-scroll">' + recents.map(function (item, i) {
           return '<button class="mini-card" data-act="play-song" data-ctx="' + ctxRecent + '" data-idx="' + i + '" data-song-id="' + esc(item.song.id) + '">' +
             '<span class="mini-cover">' + coverImgFor(item.song) + '<span class="play-ov">' + icon('play') + '</span></span>' +
             '<span class="mini-body"><span class="mini-title">' + esc(item.song.title) + '</span>' +
             '<span class="mini-meta">' + esc(item.song.artist) + '</span></span>' +
-            '<span class="mini-time">' + U.fmtDate(item.at) + '</span>' +
             '</button>';
         }).join('') + '</div>';
-    } else {
-      recentSection = sectionHead('最近播放', '播放过的歌曲会出现在这里', '', 'clock') +
-        '<div class="notice">' + icon('info') + '<div>还没有播放记录。点击任意歌曲开始，系统会自动记录最近播放（仅保存在当前浏览器）。</div></div>';
     }
 
     var albumSection = '';
     if (albums.length) {
-      albumSection = sectionHead('推荐专辑', '按曲目数量为你挑选',
-        '<a class="link-more" href="#/albums">全部专辑' + icon('chevron-right') + '</a>', 'disc') +
+      albumSection = sectionHead('专辑', '',
+        '<a class="link-more" href="#/albums">全部</a>') +
         '<div class="grid">' + albums.slice(0, 6).map(albumCard).join('') + '</div>';
     }
 
     var genreSection = '';
     if (genres.length) {
-      genreSection = sectionHead('音乐分类', '按标签快速筛选', '', 'list') +
+      genreSection = sectionHead('分类', '') +
         '<div class="chips">' +
-        '<a class="chip" href="#/songs">全部 <b>' + state.songs.length + '</b></a>' +
+        '<a class="chip" href="#/songs">全部</a>' +
         genres.map(function (g) {
-          return '<a class="chip" href="#/genre/' + encodeURIComponent(g.name) + '">' + esc(g.name) + ' <b>' + g.count + '</b></a>';
+          return '<a class="chip" href="#/genre/' + encodeURIComponent(g.name) + '">' + esc(g.name) + '</a>';
         }).join('') +
         '</div>';
     }
@@ -776,7 +757,7 @@
       '<button class="card-play" data-act="play-album" data-album="' + esc(album.name) + '" aria-label="播放专辑">' + icon('play') + '</button>' +
       '</div>' +
       '<div class="card-body"><div class="card-title">' + esc(album.name) + '</div>' +
-      '<div class="card-meta">' + esc(album.artist || '未知艺术家') + ' · ' + U.fmtTime(album.duration) + '</div></div>' +
+      '<div class="card-meta">' + esc(album.artist || '未知艺术家') + '</div></div>' +
       '</article>';
   }
 
@@ -798,8 +779,6 @@
       '<button class="icon-btn" data-act="refresh-songs" title="刷新歌曲数据" aria-label="刷新歌曲数据">' + icon('refresh') + '</button>' +
       '</div></div>';
 
-    var actions = '<a class="btn btn-accent" href="#/upload">' + icon('upload') + '上传音乐</a>';
-
     var content = state.songs.length
       ? songTable(list, {
         toolbar: toolbar,
@@ -808,11 +787,11 @@
       : emptyState({
         icon: 'music',
         title: '还没有歌曲',
-        desc: '上传音乐文件到 <code>music/</code> 目录并更新 <code>data/songs.json</code>，或直接使用上传功能。',
-        actions: '<a class="btn btn-accent" href="#/upload">' + icon('upload') + '上传音乐</a>'
+        desc: '',
+        actions: '<a class="btn btn-accent" href="#/upload">' + icon('upload') + '上传</a>'
       });
 
-    return pageHead('全部歌曲', '共 ' + state.songs.length + ' 首歌曲 · 总时长 ' + U.fmtTime(totalDuration()), actions) +
+    return pageHead('歌曲', '共 ' + state.songs.length + ' 首歌曲 · 总时长 ' + U.fmtTime(totalDuration())) +
       errorNotice() + content;
   }
 
@@ -883,14 +862,14 @@
   function viewArtists() {
     var artists = artistGroups();
     if (!artists.length) {
-      return pageHead('艺术家', '按艺术家浏览你的音乐库') + emptyState({
+      return pageHead('艺人') + emptyState({
         icon: 'mic',
         title: '还没有艺术家信息',
         desc: '上传歌曲时会自动读取歌曲中的艺术家标签，也可以在上传页面手动填写。',
         actions: '<a class="btn btn-accent" href="#/upload">' + icon('upload') + '上传音乐</a>'
       });
     }
-    return pageHead('艺术家', artists.length + ' 位艺术家') +
+    return pageHead('艺人') +
       '<div class="grid artist-grid">' + artists.map(artistCard).join('') + '</div>';
   }
 
@@ -938,7 +917,7 @@
       : '';
 
     if (!songs.length) {
-      return pageHead('我的收藏', '收藏的歌曲保存在当前浏览器') + emptyState({
+      return pageHead('收藏', '收藏的歌曲保存在当前浏览器') + emptyState({
         icon: 'heart',
         title: '还没有收藏',
         desc: '点击歌曲右侧的心形按钮即可收藏，收藏记录只保存在这台设备的浏览器里。',
@@ -946,7 +925,7 @@
       });
     }
 
-    return pageHead('我的收藏', songs.length + ' 首歌曲 · 保存在当前浏览器', actions) +
+    return pageHead('收藏', songs.length + ' 首歌曲 · 保存在当前浏览器', actions) +
       songTable(songs, {});
   }
 
@@ -963,7 +942,7 @@
       : '';
 
     if (!items.length) {
-      return pageHead('最近播放', '播放记录保存在当前浏览器，最多保留 60 首') + emptyState({
+      return pageHead('最近', '播放记录保存在当前浏览器，最多保留 60 首') + emptyState({
         icon: 'clock',
         title: '还没有播放记录',
         desc: '播放任意歌曲后，这里会自动记录你最近听过的音乐。',
@@ -974,7 +953,7 @@
     var table = songTable(items.map(function (i) { return i.song; }), {});
     var latest = items[0] ? ' · 最近一次 ' + U.fmtDate(items[0].at) : '';
 
-    return pageHead('最近播放', '共 ' + items.length + ' 首' + latest + ' · 记录保存在当前浏览器', actions) + table;
+    return pageHead('最近', '共 ' + items.length + ' 首' + latest + ' · 记录保存在当前浏览器', actions) + table;
   }
 
   function viewGenre(name) {
@@ -1004,7 +983,7 @@
     var actions = '<button class="btn btn-accent" data-act="new-playlist">' + icon('plus') + '新建歌单</button>';
 
     if (!playlists.length) {
-      return pageHead('我的播放列表', '歌单保存在当前浏览器，不需要登录', actions) + emptyState({
+      return pageHead('歌单', '歌单保存在当前浏览器，不需要登录', actions) + emptyState({
         icon: 'list',
         title: '还没有播放列表',
         desc: '创建歌单，把喜欢的歌曲按心情或场景整理起来。',
@@ -1022,11 +1001,11 @@
         '<button class="card-play" data-act="play-playlist" data-id="' + esc(playlist.id) + '" aria-label="播放歌单">' + icon('play') + '</button>' +
         '</div>' +
         '<div class="card-body"><div class="card-title">' + esc(playlist.name) + '</div>' +
-        '<div class="card-meta">' + songs.length + ' 首歌曲' + (playlist.updatedAt ? ' · ' + U.fmtDate(playlist.updatedAt) : '') + '</div></div>' +
+        '<div class="card-meta">' + songs.length + ' 首歌曲</div></div>' +
         '</article>';
     }).join('');
 
-    return pageHead('我的播放列表', playlists.length + ' 个歌单 · 保存在当前浏览器', actions) +
+    return pageHead('歌单', playlists.length + ' 个歌单 · 保存在当前浏览器', actions) +
       '<div class="grid">' + cards + '</div>';
   }
 
@@ -1613,23 +1592,16 @@
 
     var body =
       '<div class="field"><label for="siteNameInput">网站名称</label>' +
-      '<input class="input" id="siteNameInput" maxlength="28" value="' + esc(L.siteName()) + '">' +
-      '<p class="field-hint">显示在侧边栏和浏览器标题中，默认 My Music。</p></div>' +
+      '<input class="input" id="siteNameInput" maxlength="28" value="' + esc(L.siteName()) + '"></div>' +
 
       '<div class="notice' + (isPublic ? ' notice-warn' : '') + '">' + icon(isPublic ? 'alert' : 'info') +
-      '<div><strong>上传凭证</strong>：' + (configured
-        ? '已配置 <b>' + esc(cfg.owner + '/' + cfg.repo) + '</b>（分支 ' + esc(cfg.branch) + '）'
-        : '尚未配置') +
-      '。Token 只保存在此浏览器，不会写入仓库。' +
-      (isPublic ? '<br>当前是公开站点，请不要在访客也能打开的浏览器中保存 Token，建议在本地运行网站后上传。' : '') +
-      ' <a href="#/upload" data-close-modal>前往上传页配置</a></div></div>' +
-
-      '<div class="field"><span class="field-label">本地数据</span>' +
-      '<p class="field-hint">收藏、歌单、播放记录、播放器设置都保存在当前浏览器。歌曲数据来自仓库的 <code>data/songs.json</code>。</p></div>';
+      '<div>' + (configured ? esc(cfg.owner + '/' + cfg.repo) + ' · ' : '') +
+      'Token 只保存在此浏览器。' +
+      (isPublic ? '公开站点请勿在共用浏览器保存。' : '') +
+      ' <a href="#/upload" data-close-modal>配置</a></div></div>';
 
     U.modal({
       title: '设置',
-      sub: '个性化你的音乐空间',
       wide: true,
       body: body,
       actions: [

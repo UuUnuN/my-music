@@ -137,22 +137,16 @@ window.MM = window.MM || {};
     return U.hash(seed) % 360;
   };
 
-  /** 生成方形占位封面（瑞士风格：纸白、网格、红块、无衬线首字母） */
+  /** 生成浅灰占位封面（无文字，接近 Apple Music 的空封面） */
   U.placeholderCover = function (song) {
-    var title = (song && song.title) || 'Music';
-    var letter = U.initial(title).replace(/[<>&"']/g, '');
     var svg =
       '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">' +
-      '<rect width="300" height="300" fill="#e7e5de"/>' +
-      '<g stroke="#d0cdc3" stroke-width="1">' +
-      '<path d="M100 0v300M200 0v300M0 100h300M0 200h300"/>' +
-      '</g>' +
-      '<rect x="24" y="24" width="44" height="44" fill="#e1251b"/>' +
-      '<text x="150" y="169" font-family="Helvetica Neue,Helvetica,Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="124" font-weight="700" fill="#0d0d0d" text-anchor="middle">' +
-      letter +
-      '</text>' +
-      '<text x="24" y="280" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="3" fill="#6d6b64">MY MUSIC</text>' +
-      '</svg>';
+      '<rect width="300" height="300" fill="#ececf0"/>' +
+      '<g fill="none" stroke="#c7c7cc" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">' +
+      '<path d="M128 200V104l72-14v96"/>' +
+      '<circle cx="112" cy="206" r="17" fill="#c7c7cc" stroke="none"/>' +
+      '<circle cx="184" cy="192" r="17" fill="#c7c7cc" stroke="none"/>' +
+      '</g></svg>';
     return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
   };
 

@@ -137,27 +137,22 @@ window.MM = window.MM || {};
     return U.hash(seed) % 360;
   };
 
-  /** 生成渐变占位封面（无封面时使用，避免额外请求） */
+  /** 生成方形占位封面（瑞士风格：纸白、网格、红块、无衬线首字母） */
   U.placeholderCover = function (song) {
     var title = (song && song.title) || 'Music';
-    var artist = (song && song.artist) || '';
-    var h = U.hue(title + artist);
-    var h2 = (h + 46) % 360;
     var letter = U.initial(title).replace(/[<>&"']/g, '');
     var svg =
       '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">' +
-      '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
-      '<stop offset="0" stop-color="hsl(' + h + ' 64% 46%)"/>' +
-      '<stop offset="1" stop-color="hsl(' + h2 + ' 68% 24%)"/>' +
-      '</linearGradient></defs>' +
-      '<rect width="300" height="300" fill="url(#g)"/>' +
-      '<circle cx="238" cy="64" r="96" fill="rgba(255,255,255,.10)"/>' +
-      '<circle cx="58" cy="256" r="78" fill="rgba(0,0,0,.16)"/>' +
-      '<circle cx="150" cy="150" r="86" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1.5"/>' +
-      '<circle cx="150" cy="150" r="60" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="1"/>' +
-      '<text x="150" y="153" font-family="Segoe UI,PingFang SC,Microsoft YaHei,sans-serif" font-size="112" font-weight="700" fill="rgba(255,255,255,.92)" text-anchor="middle" dominant-baseline="central">' +
+      '<rect width="300" height="300" fill="#e7e5de"/>' +
+      '<g stroke="#d0cdc3" stroke-width="1">' +
+      '<path d="M100 0v300M200 0v300M0 100h300M0 200h300"/>' +
+      '</g>' +
+      '<rect x="24" y="24" width="44" height="44" fill="#e1251b"/>' +
+      '<text x="150" y="169" font-family="Helvetica Neue,Helvetica,Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="124" font-weight="700" fill="#0d0d0d" text-anchor="middle">' +
       letter +
-      '</text></svg>';
+      '</text>' +
+      '<text x="24" y="280" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="3" fill="#6d6b64">MY MUSIC</text>' +
+      '</svg>';
     return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
   };
 

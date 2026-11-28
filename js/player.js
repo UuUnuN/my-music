@@ -89,6 +89,7 @@
       document.body.classList.add('is-playing');
       document.body.classList.remove('is-buffering');
       P.syncPlayButton();
+      if (P.onUpdate) P.onUpdate();
       startTick();
       updateMediaSession();
     });
@@ -97,6 +98,7 @@
       document.body.classList.remove('is-playing');
       stopTick();
       P.syncPlayButton();
+      if (P.onUpdate) P.onUpdate();
       saveSettings();
     });
 

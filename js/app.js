@@ -257,15 +257,6 @@
     document.querySelectorAll('#sidePlaylists a').forEach(function (link) {
       link.classList.toggle('is-active', state.view === 'playlist' && link.getAttribute('data-pl') === state.param);
     });
-
-    document.querySelectorAll('.side-list a.is-active').forEach(function (link) {
-      link.style.background = 'rgba(255,255,255,.06)';
-      link.style.color = '#fff';
-    });
-    document.querySelectorAll('#sidePlaylists a:not(.is-active)').forEach(function (link) {
-      link.style.background = '';
-      link.style.color = '';
-    });
   }
 
   /* ==========================================================================

@@ -589,7 +589,7 @@
 
   function statusText() {
     if (state.verifying) return '正在连接 GitHub…';
-    if (state.verifyError) return '<span style="color:#fca5a5">' + esc(state.verifyError) + '</span>';
+    if (state.verifyError) return '<span class="err">' + esc(state.verifyError) + '</span>';
     if (state.info) {
       var info = state.info;
       return '<span class="pill pill-ok">已连接</span> ' + esc(info.owner + '/' + info.repo) +

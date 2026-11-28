@@ -676,8 +676,8 @@
      ========================================================================== */
 
   function viewHome() {
-    var albums = albumGroups();
-    var genres = genreGroups();
+    var albums = albumGroups().filter(function (a) { return a.name !== '未知专辑'; });
+    var genres = genreGroups().filter(function (g) { return g.name !== '未分类'; });
     var recents = L.recent().slice(0, 10).map(function (r) {
       var song = getSong(r.id);
       if (!song) return null;
